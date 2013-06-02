@@ -105,6 +105,57 @@ print conn.ListObjects("tags", name_regex="201107\d{2}")
 print conn.ListObjects("tags", "201107\d{2}", "prefix_")
 ```
 
+Указание prefix при получении списка тегов значительно ускоряет выполнение запроса.
+
+#### Операции для процессинга работающих очередей
+```
+#  список всех очередей
+print conn.ListObjects("queues")
+
+#  получить прокси-объект для работы с конкретной очередью
+queue = conn.Queue("queue-name")
+
+#  распечатать краткий статус
+print queue.Status()
+
+#  приостановить выполнение новых заданий в очереди (не влияет на уже запущенные)
+queue.Suspend()
+
+#  возобновить выполнение новых заданий в очереди
+queue.Resume()
+
+#  изменить текущее предел количества одновременно запущенных задач в очереди
+queue.ChangeWorkingLimit(10)
+
+#  получить список всех пакетов задач в очереди
+#  возможные значения фильтра для ListPackets
+#    all       - все пакеты
+#    errored   - пакеты, находящиеся в ошибочном статусе
+#    suspended - приостановленные пакеты
+#    worked    - отработавшие пакеты
+#    pending   - пакеты с готовыми для выполнения задачами
+#    waiting   - пакеты, ожидающие таймаут, после возникшей ошибки
+#    working   - пакеты, исполняющиеся в текущий момент времени
+#  Аналогично ListObjects(), ListPackets() может принимать параметры
+#  prefix и name_regex
+for pack in queue.ListPackets("all"):
+#  распечатать доступные данные о пакетах
+    print pack.state, pack.wait, pack.name, pack.priority, pack.pck_id
+    if pack.state != "CREATED":
+        for job in pack.jobs:
+            print job.state, job.shell
+            print "\n".join(res.data for res in job.results) # start-finish times & stderr            
+#  приостановить запущенные
+    if pack.state in ("WORKABLE", "PENDING"):
+        pack.Suspend()
+#  возобновить работу приостановленных
+    if pack.state == "SUSPENDED":
+        pack.Resume()
+#  удалить пакеты с ошибками
+    if pack.state == "ERROR":
+        pack.Delete()
+```
+
 ### Описание работы с rem-tool
 
 ## Инструкция по настройке и установке
