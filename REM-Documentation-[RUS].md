@@ -78,6 +78,33 @@ pack.AddFiles(files = {"some_cmd": "local/path/to/some_cmd", "some_else_cmd": "l
 conn.Queue("queue-name").AddPacket(pack)
 ```
 
+Рекомендуется пользоваться pipe_parents а не указывать " | " в командной строке для заданий которые должны работать через pipe, т.к. во втором случае успешность завершения всех программ в pipe кроме последней не проверяется.
+
+#### Установка и просмотр тэгов
+```
+#  проверка тэга (установлен или нет)
+conn.Tag("tag1").Check()
+
+#  установка тэга
+conn.Tag("tag1").Set()
+
+#  снятие тэга
+conn.Tag("tag1").Unset()
+
+#  просмотр тэгов в памяти рема и их значений
+print conn.ListObjects("tags")
+
+#  просмотр всех зарегистрированных тэгов и их значений (**операция дорогая!**)
+print conn.ListObjects("tags", memory_only=False)
+
+#  просмотр тегов, начинающихся с "prefix_"
+print conn.ListObjects("tags", prefix="prefix_")
+
+#просмотр тегов, удовлетворяющих регулярному выражению
+print conn.ListObjects("tags", name_regex="201107\d{2}")
+print conn.ListObjects("tags", "201107\d{2}", "prefix_")
+```
+
 ### Описание работы с rem-tool
 
 ## Инструкция по настройке и установке
