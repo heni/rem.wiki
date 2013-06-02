@@ -205,6 +205,33 @@ for pck in pckList:
 `HISTORIED` - пакет задач удален из очереди выполнения
 
 ### Описание работы с rem-tool
+[rem-tool](/heni/rem/blob/master/client/rem-tool) - это консольный клиент для работы с rem.
+
+#### Работа с очередями
+Вывод статистики по всем очередям:
+```
+./rem-tool --url=http://localhost:8080 list
+```
+
+Вывод списка пакетов для конкретной очереди:
+```
+./rem-tool --url=http://localhost:8080 --queue=myqueue list
+```
+
+Приостановка выполнения задач из очереди:
+```
+./rem-tool --url=http://localhost:8080 --queue=myqueue suspend
+```
+
+Возобновление выполнения задач из очереди:
+```
+./rem-tool --url=http://localhost:8080 --queue=myqueue resume
+```
+
+Просмотр состояния очереди:
+```
+./rem-tool --url=http://localhost:8080 --queue=myqueue status
+```
 
 ## Инструкция по настройке и установке
 
