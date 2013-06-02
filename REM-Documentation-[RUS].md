@@ -28,9 +28,9 @@ REM не является заменой cron, он решает задачу о
 import remclient
 conn = remclient.Connector("http://localhost:8080/")
 ```
-В дальнейшем через коннектор можно получить доступ к конкретной очереди (conn.Queue(qname)), 
-тэгу (conn.Tag(tagname)), создать пакет(conn.Packet(...)) или получить список зарегистрированных
-на сервере очередей или тэгов(conn.ListObjects("queues") и conn.ListObjects("tags") соответственно).
+В дальнейшем через коннектор можно получить доступ к конкретной очереди (`conn.Queue(qname)`), 
+тэгу (`conn.Tag(tagname)`), создать пакет (`conn.Packet(...)`) или получить список зарегистрированных
+на сервере очередей или тэгов(`conn.ListObjects("queues")` и `conn.ListObjects("tags")` соответственно).
 
 ### Описание работы с rem-tool
 
