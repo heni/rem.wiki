@@ -23,7 +23,7 @@ REM не является заменой cron, он решает задачу о
 
 #### Первые шаги
 Первым делом следует создать объект-коннектор, используя URL-сервера.
-```
+```python
 import remclient
 conn = remclient.Connector("http://localhost:8080/")
 ```
@@ -32,7 +32,7 @@ conn = remclient.Connector("http://localhost:8080/")
 на сервере очередей или тэгов(`conn.ListObjects("queues")` и `conn.ListObjects("tags")` соответственно).
 
 #### Создание пакета
-```
+```python
 PACK_PRIOR = time.time()
 
 #  создаётся пакет с именем packet-name, приориететом выполнения PACK_PRIOR
@@ -81,7 +81,7 @@ conn.Queue("queue-name").AddPacket(pack)
 Рекомендуется пользоваться pipe_parents а не указывать " | " в командной строке для заданий которые должны работать через pipe, т.к. во втором случае успешность завершения всех программ в pipe кроме последней не проверяется.
 
 #### Установка и просмотр тэгов
-```
+```python
 #  проверка тэга (установлен или нет)
 conn.Tag("tag1").Check()
 
@@ -108,7 +108,7 @@ print conn.ListObjects("tags", "201107\d{2}", "prefix_")
 Указание prefix при получении списка тегов значительно ускоряет выполнение запроса.
 
 #### Операции для процессинга работающих очередей
-```
+```python
 #  список всех очередей
 print conn.ListObjects("queues")
 
@@ -159,20 +159,20 @@ for pack in queue.ListPackets("all"):
 Указание prefix при получении списка тегов значительно ускоряет выполнение запроса.
 
 #### Перемещение пакета в другую очередь
-```
+```python
 pck = connector.Packet(pckname)
 pckInfo = connector.PacketInfo(pck.id)
 pckInfo.MoveToQueue("src_queue", "dest_queue")
 ```
 
 #### Удаление пустой очереди
-```
+```python
 connector.Queue("queue_name").Delete()
 ```
 
 #### Перезапуск ошибочного пакета
 Следует обратить внимание, что успешно завершенные задачи перезапущены не будут.
-```
+```python
 #  получаем список ошибочных пакетов
 pckList = conn.Queue(qname).ListPackets("errored")
 pckList = remclient.JobPacketInfo.multiupdate(pckList)
@@ -209,28 +209,79 @@ for pck in pckList:
 
 #### Работа с очередями
 Вывод статистики по всем очередям:
-```
+```bash
 ./rem-tool --url=http://localhost:8080 list
 ```
 
 Вывод списка пакетов для конкретной очереди:
-```
+```bash
 ./rem-tool --url=http://localhost:8080 --queue=myqueue list
 ```
 
 Приостановка выполнения задач из очереди:
-```
+```bash
 ./rem-tool --url=http://localhost:8080 --queue=myqueue suspend
 ```
 
 Возобновление выполнения задач из очереди:
-```
+```bash
 ./rem-tool --url=http://localhost:8080 --queue=myqueue resume
 ```
 
 Просмотр состояния очереди:
-```
+```bash
 ./rem-tool --url=http://localhost:8080 --queue=myqueue status
+```
+
+#### Работа с пакетами
+Вывод списка пакетов из указанной очереди:
+```bash
+./rem-tool --url=http://localhost:8080 --queue=myqueue list
+```
+
+Вывод списка пакетов с указанным префиксом:
+```bash
+./rem-tool --url=http://localhost:8080 --queue=myqueue --prefix=someprefix list
+```
+
+Вывод списка пакетов с именем, удовлетворяющим регулярному выражению (можно использовать вместе с `--prefix` ):
+```bash
+./rem-tool --url=http://localhost:8080 --queue=myqueue --prefix=someprefix --name=".*201107.*" list
+```
+
+Использование `--filter` - вывод списка выполняющихся пакетов:
+```bash
+./rem-tool --url=http://localhost:8080 --filter=working --queue=myqueue list
+```
+
+Приостановка выполнения пакета:
+```bash
+./rem-tool --url=http://localhost:8080 --packet=pck-6bk6FK suspend
+```
+
+Возобновление выполнения пакета:
+```bash
+./rem-tool --url=http://localhost:8080 --packet=pck-6bk6FK resume
+```
+
+Перезапуска пакета:
+```bash
+./rem-tool --url=http://localhost:8080 --packet=pck-6bk6FK restart
+```
+
+Удаление пакета:
+```bash
+./rem-tool --url=http://localhost:8080 --packet=pck-6bk6FK delete
+```
+
+Добавление файла к пакету:
+```bash
+./rem-tool --url=http://localhost:8080 --packet=pck-tkpy_Y --file=/usr/bin/sh update
+```
+
+Перемещение пакета из одной очереди в другую (работает только для пакетов в состоянии `SUSPENDED` или `ERROR`)
+```bash
+./rem-tool --url=http://localhost:8080 --packet=pck-xxxxYZ move --relloc-path queue_from:queue_to
 ```
 
 ## Инструкция по настройке и установке
