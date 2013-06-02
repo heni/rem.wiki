@@ -284,6 +284,27 @@ for pck in pckList:
 ./rem-tool --url=http://localhost:8080 --packet=pck-xxxxYZ move --relloc-path queue_from:queue_to
 ```
 
+#### Работа с тегами
+Просмотр статуса тегов в памяти рема:
+```bash
+./rem-tool --url=http://localhost:8080 --tags list
+```
+
+Просмотр статуса всех тэгов (включая тэги из файла tags.db), операция дорогая!:
+```bash
+./rem-tool --url=http://localhost:8080 --alltags list
+```
+
+Список тегов с фильтрацией по префиксу:
+```bash
+./rem-tool --url=http://localhost:8080 --tags --prefix=disable list
+```
+
+Установить тег:
+```bash
+./rem-tool --url=http://localhost:8080 --tag=TAG_NAME set
+```
+
 ## Инструкция по настройке и установке
 
 ## Тонкие моменты работы менеджера
