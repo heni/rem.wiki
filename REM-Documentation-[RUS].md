@@ -107,6 +107,37 @@ print conn.ListObjects("tags", "201107\d{2}", "prefix_")
 
 Указание prefix при получении списка тегов значительно ускоряет выполнение запроса.
 
+#### Внешние теги
+Внешние теги позволяют распределять пакетные зависимости между несколькими REM-серверами.
+Внешние теги имеют вид **servername:tagname**.
+
+##### Конфигурация REM
+Каждый сервер характеризуется тремя параметрами - имя, порт и системный порт. Системный порт нужен для межремового взаимодействия. Имя - псевдоним, используемый в имени тэга, может отличаться от hostname'a. 
+Параметры в rem.cfg - **name**, **port**, **system_port** соответственно.
+Все серверы, с которыми может работать REM перечислены в файле network_topology.cfg. Путь к файлу задается в **network_topology**.
+Формат файла:
+``
+servername1 = url1, system_url1
+servername2 = url2, system_url2
+``
+network_topology должен начинаться с префикса local:// либо svn_ssh:// для локального файла и файла из svn соответственно.  Примеры:
+``
+network_topology = svn+ssh://myrepo.org/project/trunk/network_topology.cfg
+network_topology = local://%(project_dir)s/network_topology.cfg
+``
+
+**remote_tags_db_file** - путь к файлу с БД тегов.
+
+В имени тэга указывается только имя сервера, порты можно изменить в конфигурационном файле.
+
+##### Формат тэгов
+Внешние тэги имеют вид "servername:tagname". При этом servername:tagname и tagname - два независимых тэга.
+
+##### Работа с внешними тэгами
+Внешние тэги не могут быть установлены вручную. Тэг servername:tagname устанавливается, если есть пакет, зависящий от него, и тэг tagname установлен на servername.
+
+
+
 #### Операции для процессинга работающих очередей
 ```python
 #  список всех очередей
@@ -386,7 +417,7 @@ port = 8104
 system_port = 8105
 # путь до файла с топологией REM-демонов и собственное имя сервера в этой топологии, если не нужно общение между REM-демонами - лучше закомментировать 
 # если используете - не забудьте ${hostname} заменить на актуальное для топологии имя машины
-network_topology = svn+ssh://arcadia.yandex.ru./arc/trunk/data/robust-executor/configs/searchdata/network_topology-dev.cfg
+network_topology = svn+ssh://myrepo.org/project/trunk/network_topology.cfg
 network_hostname = ${hostname}
 # посылать ли письма по завершению работы пакетов
 send_emails = yes
