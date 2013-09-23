@@ -457,18 +457,18 @@ drwxrwxr-x  var            <i>директория с сохраняемыми �
 -rwxr-xr-x  start-stop-daemon.py     <i>скрипт для контроля за демоном</i>
 
 ${REM_DIR}/var:
-drwxr-xr-x  backups        <i>директория с бэкапами (задаётся в ../rem.cfg)</i>
-drwxr-xr-x  bin            <i>директория с исполняемыми файлами пакетов (задаётся в ../rem.cfg)<i>
-drwxr-xr-x  log            <i>директория с ежедневно ротируемыми логами (задаётся в ../rem.cfg)</i>
-drwxr-xr-x  packets        <i>рабочие директории пакетов (задаётся в ../rem.cfg)<i>
--rw-r--r--  rem.errlog     <i>stderr демона задаётся в ../start-stop-daemon.py</i>
--rw-r--r--  rem.pid        <i>сохраненный pid демона (нужен для ../start-stop-daemon.py)<i>
+drwxr-xr-x  backups        директория с бэкапами (задаётся в ../rem.cfg)
+drwxr-xr-x  bin            директория с исполняемыми файлами пакетов (задаётся в ../rem.cfg)
+drwxr-xr-x  log            директория с ежедневно ротируемыми логами (задаётся в ../rem.cfg)
+drwxr-xr-x  packets        рабочие директории пакетов (задаётся в ../rem.cfg)
+-rw-r--r--  rem.errlog     stderr демона задаётся в ../start-stop-daemon.py
+-rw-r--r--  rem.pid        сохраненный pid демона (нужен для ../start-stop-daemon.py)
 ```
 
 #### Создание базы кеша хеш-сумм
 
 ```bash
-python -c "import bsddb3; bsddb3.btopen('checksum.db', 'c'); os.chmod('checksum.db', 0777);"
+python -c "import bsddb3,os; bsddb3.btopen('checksum.db', 'c'); os.chmod('checksum.db', 0777);"
 ```
 
 ## Тонкие моменты работы менеджера
