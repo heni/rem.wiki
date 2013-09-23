@@ -450,11 +450,11 @@ use_memory_profiler = no
 
 ```
 ${REM_DIR}:
-drwxr-xr-x  rem            <i>директория со скриптами</i>
-drwxrwxr-x  var            <i>директория с сохраняемыми данными демона</i>
--rwxr-xr-x  rem-server.py  <i>главный скрипт демона</i>
--rw-r--r--  rem.cfg        <i>конфигурационный файл</i>
--rwxr-xr-x  start-stop-daemon.py     <i>скрипт для контроля за демоном</i>
+drwxr-xr-x  rem            директория со скриптами
+drwxrwxr-x  var            директория с сохраняемыми данными демона
+-rwxr-xr-x  rem-server.py  главный скрипт демона
+-rw-r--r--  rem.cfg        конфигурационный файл
+-rwxr-xr-x  start-stop-daemon.py     скрипт для контроля за демоном
 
 ${REM_DIR}/var:
 drwxr-xr-x  backups        директория с бэкапами (задаётся в ../rem.cfg)
