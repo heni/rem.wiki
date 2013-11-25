@@ -8,6 +8,7 @@
   * [работа с очередями](#queues)
   * [перезапуск ошибочного пакета](#packetrestart)
   * [жизненный цикл пакета](#packetlife)
+  * [консольный клиент rem-tool](#remtool)
 * [Установка и конфигурирование](#4admin)
 * [Тонкие моменты](#specialcases)
 * [Wishlist](#wishlist)
@@ -276,10 +277,11 @@ for pck in pckList:
 
 `HISTORIED` - пакет задач удален из очереди выполнения
 
-### Описание работы с rem-tool
+<a name="remtool" />
+#### Описание работы с rem-tool
 [rem-tool](/heni/rem/blob/master/client/rem-tool) - это консольный клиент для работы с rem.
 
-#### Работа с очередями
+###### Работа с очередями
 Вывод статистики по всем очередям:
 ```bash
 ./rem-tool --url=http://localhost:8080 list
@@ -305,7 +307,7 @@ for pck in pckList:
 ./rem-tool --url=http://localhost:8080 --queue=myqueue status
 ```
 
-#### Работа с пакетами
+###### Работа с пакетами
 Вывод списка пакетов из указанной очереди:
 ```bash
 ./rem-tool --url=http://localhost:8080 --queue=myqueue list
@@ -356,7 +358,7 @@ for pck in pckList:
 ./rem-tool --url=http://localhost:8080 --packet=pck-xxxxYZ move --relloc-path queue_from:queue_to
 ```
 
-#### Работа с тегами
+###### Работа с тегами
 Просмотр статуса тегов в памяти рема:
 ```bash
 ./rem-tool --url=http://localhost:8080 --tags list
