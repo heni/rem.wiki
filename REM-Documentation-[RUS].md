@@ -410,7 +410,7 @@ ${REM_DIR}/start-stop-daemon.py --restart
 
 ```
 [DEFAULT]
-project_dir = /Berkanavt/robust-executor/var
+project_dir = /home/yourname/rem
 
 [store]
 # директория с рабочими директориями пакетов задач
