@@ -390,6 +390,13 @@ for pck in pckList:
 
 В рабочую директорию менеджера `${REM_DIR}` складываются файлы `setup_env.sh`, `rem-server.py`, `start-stop-daemon.py` и директория `rem/`.
 
+Так же нужно создать каталоги для служебных файлов
+
+```bash
+mkdir var
+cd var
+mkdir backups bin log packets
+```
 При старте, сервер пытается автоматически выкачать из svn конфигурационный файл rem.cfg и настроечный для конкретно этой машины скрипт setup_env.sh
 
 Директории, указанные в rem.cfg, должны существовать до запуска rem-сервера, иначе он вывалится с ошибкой.
@@ -420,21 +427,21 @@ project_dir = /home/yourname/rem
 
 [store]
 # директория с рабочими директориями пакетов задач
-pck_dir = %(project_dir)s/packets
+pck_dir = %(project_dir)s/var/packets
 # файл для хранения информации о последних изменениях в тэгах
-recent_tags_file = %(project_dir)s/backups/recent_tags.db
+recent_tags_file = %(project_dir)s/var/backups/recent_tags.db
 # файл для сохранения информации о "ненужных" тэгах (berkeley-db BTREE формат)
-tags_db_file = %(project_dir)s/backups/tags.db
+tags_db_file = %(project_dir)s/var/backups/tags.db
 # файл для сохранения информации о "удаленых(remote) зависимостях" (berkeley-db BTREE формат)
-remote_tags_db_file = %(project_dir)s/backups/tags-remote.db
+remote_tags_db_file = %(project_dir)s/var/backups/tags-remote.db
 # директория с бэкапами
-backup_dir = %(project_dir)s/backups
+backup_dir = %(project_dir)s/var/backups
 # период между очередными бэкапами (в секундах)
 backup_period = 300
 # число сохраняемых бэкапов
 backup_count = 10
 # директория для бинарных файлов, необходимых для пакетов задач
-binary_dir = %(project_dir)s/bin
+binary_dir = %(project_dir)s/var/bin
 # время хранения бинарных файлов без ссылающихся на них пакетов задач (в секундах)
 binary_lifetime = 86400
 # время хранения информации о пакетах
@@ -443,7 +450,7 @@ success_packet_lifetime = 259200 ; 3 дня
 
 [log]
 # директория с логами
-dir = %(project_dir)s/log
+dir = %(project_dir)s/var/log
 # минимальный уровень логирования
 warnlevel = debug
 # имя файла логов
