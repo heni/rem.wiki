@@ -111,6 +111,8 @@ pack = conn.Packet("packet-name", PACK_PRIOR, wait_tags = ["tag1", "tag2", "tag3
 #             установлено в неделю
 #    max_working_time - время в секуднах, после которого попытка выполнения Job-а будет считатся неудачной.
 #             Максимальное время работы этой задачи. По умолчанию установлено в 2 недели.
+#    output_to_status - выводить stdout Job`a в статус Job`a. По умолчанию false
+
 job0 = pack.AddJob(shell = "some_cmd")
 job1 = pack.AddJob(shell = "some_else_cmd", tries = 3)
 job2 = pack.AddJob(shell = "aggregate_programm",
