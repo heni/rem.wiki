@@ -249,6 +249,18 @@ pckInfo.MoveToQueue("src_queue", "dest_queue")
 connector.Queue("queue_name").Delete()
 ```
 
+###### Управление временем жизни пакетов в очереди
+```python
+#время до перехода в состояние HISTORIED, устанавливайте эти параметры только тогда, когда понимаете, зачем Вам это нужно
+#установка времени жизни для успешно отработавших пакетов в конкретной очереди
+connector.Queue("queue_name").SetSuccessLifeTime(5)
+connector.Queue("queue_name").SetSuccessLifeTime(datetime.timedelta(days=5))
+#установка времени жизни для неуспешно отработавших пакетов в конкретной очереди
+connector.Queue("queue_name"). SetErroredLifeTime(5)
+connector.Queue("queue_name"). SetErroredLifeTime(datetime.timedelta(days=5))
+
+
+
 <a name="packetrestart" />
 #### Перезапуск ошибочного пакета
 Следует обратить внимание, что успешно завершенные задачи перезапущены не будут.
